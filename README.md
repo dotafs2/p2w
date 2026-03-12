@@ -27,7 +27,8 @@ Input one image, output a usable Unreal Engine scene package:
 
 ## Current Status
 
-- ✅ Depth-Anything set up locally on Mac (MPS available)
+- ✅ Depth-Anything integrated as submodule (`third_party/depth-anything`)
+- ✅ Local Mac (MPS) run path validated
 - ✅ Demo depth runs completed
 - ⏳ Semantic model stack selection in progress
 - ⏳ Audit-gated pipeline upgrade in progress
@@ -37,11 +38,28 @@ Input one image, output a usable Unreal Engine scene package:
 ```text
 p2w/
   README.md
+  NOTICE
   docs/
     roadmap.md
     architecture.md
     milestones.md
+  third_party/
+    depth-anything/   # git submodule
 ```
+
+## Third-party Integration (Depth-Anything)
+
+```bash
+# clone with submodules
+git clone --recurse-submodules https://github.com/dotafs2/p2w.git
+
+# if already cloned
+cd p2w
+git submodule update --init --recursive
+```
+
+Depth inference is currently provided by upstream Depth-Anything under Apache-2.0.
+See `NOTICE` and upstream `third_party/depth-anything/LICENSE`.
 
 ## Principles
 

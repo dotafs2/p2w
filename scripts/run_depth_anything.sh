@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Wrapper around upstream Depth-Anything inference
+# Usage: scripts/run_depth_anything.sh <img-path> <out-dir> [encoder]
+
+IMG_PATH="${1:-}"
+OUT_DIR="${2:-outputs/depth}"
+ENCODER="${3:-vitl}"
+
+if [[ -z "$IMG_PATH" ]]; then
+  echo "Usage: $0 <img-path> <out-dir> [encoder:vits|vitb|vitl]"
+  exit 1
+fi
+
+ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+UPSTREAM="$ROOT_DIR/third_party/depth-anything"
+
+if [[ ! -d "$UPSTREAM" ]]; then
+  echo "Missing submodule: $UPSTREAM"
+  echo "Run: git submodule update --init --recursive"
+  exit 1
+fi
+
+mkdir -p "$OUT_DIR"
+cd "$UPSTREAM"
+
+if [[ ! -d ".venv" ]]; then
+  python3 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install -U pip setuptools wheel
+  pip install -r requirements.txt
+else
+  source .venv/bin/activate
+fi
+
+python run.py --encoder "$ENCODER" --img-path "$IMG_PATH" --outdir "$OUT_DIR"
+echo "Depth output generated in: $OUT_DIR"
