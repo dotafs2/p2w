@@ -27,8 +27,8 @@ Input one image, output a usable Unreal Engine scene package:
 
 ## Current Status
 
-- ✅ Depth-Anything integrated as submodule (`third_party/depth-anything`)
-- ✅ Local Mac (MPS) run path validated
+- ✅ Depth-Anything-V2 integrated as submodule (`third_party/depth-anything-v2`)
+- ✅ Local Mac (MPS) run path validated for V2 workflow
 - ✅ Demo depth runs completed
 - ⏳ Semantic model stack selection in progress
 - ⏳ Audit-gated pipeline upgrade in progress
@@ -44,7 +44,7 @@ p2w/
     architecture.md
     milestones.md
   third_party/
-    depth-anything/   # git submodule
+    depth-anything-v2/   # git submodule
 ```
 
 ## Third-party Integration (Depth-Anything)
@@ -58,8 +58,12 @@ cd p2w
 git submodule update --init --recursive
 ```
 
-Depth inference is currently provided by upstream Depth-Anything under Apache-2.0.
-See `NOTICE` and upstream `third_party/depth-anything/LICENSE`.
+Depth inference is currently provided by upstream Depth-Anything-V2.
+See `NOTICE` and upstream `third_party/depth-anything-v2/LICENSE`.
+
+> Important: in V2, code and model weights have different license terms by model size.
+> - Small weights: Apache-2.0
+> - Base/Large/Giant weights: CC-BY-NC-4.0 (non-commercial)
 
 ## Principles
 

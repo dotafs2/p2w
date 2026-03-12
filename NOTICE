@@ -2,10 +2,13 @@
 
 This project includes third-party open-source software as Git submodules.
 
-## Depth-Anything
-- Upstream: https://github.com/LiheYoung/Depth-Anything
-- Local path: `third_party/depth-anything`
-- License: Apache-2.0 (see `third_party/depth-anything/LICENSE`)
+## Depth-Anything-V2
+- Upstream: https://github.com/DepthAnything/Depth-Anything-V2
+- Local path: `third_party/depth-anything-v2`
+- Code license: Apache-2.0 (see `third_party/depth-anything-v2/LICENSE`)
+- Model license notes from upstream README:
+  - Depth-Anything-V2-Small weights: Apache-2.0
+  - Depth-Anything-V2-Base/Large/Giant weights: CC-BY-NC-4.0 (non-commercial)
 - Copyright: © upstream contributors
 
-We do not claim ownership of third-party code. Please follow each upstream project's license and model/data terms when using, modifying, or redistributing.
+We do not claim ownership of third-party code/models. Always separate code license from model-weight/data license when using, modifying, or redistributing.
