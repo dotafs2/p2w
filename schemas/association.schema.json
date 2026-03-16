@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AssociationKeywords",
+  "type": "object",
+  "properties": {
+    "environment_keywords": { "type": "array", "items": { "type": "string" } },
+    "asset_keywords": { "type": "array", "items": { "type": "string" } },
+    "lighting_keywords": { "type": "array", "items": { "type": "string" } },
+    "camera_keywords": { "type": "array", "items": { "type": "string" } },
+    "composition_rules": { "type": "array", "items": { "type": "string" } },
+    "negative_keywords": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": [
+    "environment_keywords",
+    "asset_keywords",
+    "lighting_keywords",
+    "camera_keywords",
+    "composition_rules",
+    "negative_keywords"
+  ],
+  "additionalProperties": false
+}
