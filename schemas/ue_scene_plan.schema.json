@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UEScenePlan",
+  "type": "object",
+  "required": [
+    "version",
+    "created_at",
+    "target",
+    "scene",
+    "layers",
+    "lighting_setup",
+    "camera_setup",
+    "asset_packaging",
+    "notes"
+  ],
+  "properties": {
+    "version": { "type": "string" },
+    "created_at": { "type": "string" },
+    "target": {
+      "type": "object",
+      "required": ["engine", "units", "up_axis", "level_name"],
+      "properties": {
+        "engine": { "type": "string" },
+        "units": { "type": "string" },
+        "up_axis": { "type": "string" },
+        "level_name": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "required": ["theme", "scene_type", "style_adjectives", "mood", "prompt_seed"],
+      "properties": {
+        "theme": { "type": "string" },
+        "scene_type": { "type": "string" },
+        "style_adjectives": { "type": "array", "items": { "type": "string" } },
+        "mood": { "type": "array", "items": { "type": "string" } },
+        "prompt_seed": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "layers": {
+      "type": "object",
+      "required": ["foreground", "midground", "background", "sky"],
+      "properties": {
+        "foreground": { "type": "object" },
+        "midground": { "type": "object" },
+        "background": { "type": "object" },
+        "sky": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "lighting_setup": { "type": "object" },
+    "camera_setup": { "type": "object" },
+    "asset_packaging": {
+      "type": "object",
+      "required": ["staging_root", "folders", "manifest_file"],
+      "properties": {
+        "staging_root": { "type": "string" },
+        "folders": { "type": "array", "items": { "type": "string" } },
+        "manifest_file": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

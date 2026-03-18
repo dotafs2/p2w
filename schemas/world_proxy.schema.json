@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WorldProxy",
+  "type": "object",
+  "required": [
+    "version",
+    "created_at",
+    "inputs",
+    "scene_summary",
+    "depth_partition",
+    "generation_signals",
+    "world_plan"
+  ],
+  "properties": {
+    "version": { "type": "string" },
+    "created_at": { "type": "string" },
+    "inputs": {
+      "type": "object",
+      "required": ["image", "depth"],
+      "properties": {
+        "image": { "type": "string" },
+        "depth": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "scene_summary": {
+      "type": "object",
+      "required": ["scene_type", "style_adjectives", "mood_words", "materials"],
+      "properties": {
+        "scene_type": { "type": "string" },
+        "style_adjectives": { "type": "array", "items": { "type": "string" } },
+        "mood_words": { "type": "array", "items": { "type": "string" } },
+        "materials": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "depth_partition": {
+      "type": "object",
+      "required": ["quantiles", "area_ratios"],
+      "properties": {
+        "quantiles": { "type": "object" },
+        "area_ratios": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "generation_signals": {
+      "type": "object",
+      "required": [
+        "reusable_prompt",
+        "environment_keywords",
+        "asset_keywords",
+        "lighting_keywords",
+        "camera_keywords",
+        "composition_rules",
+        "negative_keywords"
+      ],
+      "properties": {
+        "reusable_prompt": { "type": "string" },
+        "environment_keywords": { "type": "array", "items": { "type": "string" } },
+        "asset_keywords": { "type": "array", "items": { "type": "string" } },
+        "lighting_keywords": { "type": "array", "items": { "type": "string" } },
+        "camera_keywords": { "type": "array", "items": { "type": "string" } },
+        "composition_rules": { "type": "array", "items": { "type": "string" } },
+        "negative_keywords": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "world_plan": {
+      "type": "object",
+      "required": ["theme", "priority_layers", "material_focus", "placement_hints"],
+      "properties": {
+        "theme": { "type": "string" },
+        "priority_layers": { "type": "array", "items": { "type": "string" } },
+        "material_focus": { "type": "array", "items": { "type": "string" } },
+        "placement_hints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["depth_bin", "target", "hint"],
+            "properties": {
+              "depth_bin": { "type": "string" },
+              "target": { "type": "string" },
+              "hint": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
